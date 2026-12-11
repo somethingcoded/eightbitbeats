@@ -1,4 +1,4 @@
-var socket = io.connect('', {port: 7777});
+var socket = io();
 socket.on('connect', function() {
 });
 

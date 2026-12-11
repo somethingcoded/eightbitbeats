@@ -2,6 +2,13 @@
 
   var actx = new AudioContext();
 
+  // Browsers start audio suspended until the visitor clicks or presses a key
+  ['mousedown', 'keydown', 'touchstart'].forEach(function(name) {
+    document.addEventListener(name, function() {
+      if (actx.state === 'suspended') actx.resume();
+    }, true);
+  });
+
     /* Prevents duplicate sound plays,
      * and caches future sounds
      * */
